@@ -4,9 +4,11 @@ export default class MessageUsecase {
   constructor() {
     this.userRepository = new UserRepository();
   }
-  async createMessage() {
+  async createMessage(inputMessage) {
     const user = this.userRepository.findOne();
 
-    return {};
+    const message = await user.invokeMessage(inputMessage);
+
+    return message;
   }
 }
