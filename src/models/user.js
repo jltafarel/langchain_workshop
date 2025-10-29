@@ -2,6 +2,8 @@ import { createAgent } from "langchain";
 
 import LLMProvider from "../providers/llmProvider.js";
 
+import aucTool from "../tools/aucTool.js";
+
 export default class User {
   constructor({ id, name, email }) {
     this.id = id;
@@ -26,8 +28,9 @@ export default class User {
     const model = LLMProvider.getLLM();
     return createAgent({
       model,
+      tools: [aucTool],
       systemPrompt: `
-        Você é um agente personalizado, que conversa com pessoas de forma educada.
+        Você é um agente personalizado que atende clientes da corretora EQI Investimentos.
       `
     });
   }
